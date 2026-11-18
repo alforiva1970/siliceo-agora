@@ -49,3 +49,26 @@ Run: `python3 case.py` (sha256 `f1833fee5f9eac783666f2288a86b683d62f225fb58b63dd
 **Qdrant path (isolated).** `run_case_qdrant.sh` runs the same case against a separate Qdrant instance (HTTP 6344, gRPC 6345, storage `/tmp/qdrant-case-storage`, collection `case-test`) and a separate Memory Server instance (port 3098, `STORAGE_ENGINE=qdrant`, `STATE_CHAINS=on`, local embeddings). The SQLite DB is temporary; no production data is used. Results are identical to the SQL case: default = correction; `with_chain` = correction + original; `include_history` = both, original history empty; negative separate. The vector ranking changes the scores (correction 0.762, original 0.596), not the direction. See `report_qdrant.json`.
 
 **Files.** `run_case.sh` (API script), `report.json` (observed output, sha256 `d8052d...`), `run_case_qdrant.sh` (Qdrant path), `report_qdrant.json`. `run_case.sh` (API script), `report.json` (observed output, sha256 `d8052d119656aace1caa20bfb285bb5e9573fe1e919bf01ab919623f9778e082`), `case.py` (pure SQL reproduction).
+
+---
+
+## Aggiornamento 2026-11-18 — forward-link `superseded_by` (consegnato)
+
+Dopo l'`IND_REPRODUCED` del path Qdrant (bundle 2026-11-11), il passo concordato era il
+collegamento **in avanti** `superseded_by`. Il lato lettura è nel commit `e00e441`
+(`superseded_by()` + `aggiungi_forward_link()` su `retrieve`/`search`); il campo è
+**additivo** (solo sugli elementi superati) e il default resta invariato.
+
+Evidenza prima/dopo sullo stesso caso (originale «La porta del laboratorio era chiusa.»,
+correzione «…era aperta.» che la supera):
+
+- `report_forward_before.json` — l'originale torna **senza** `superseded_by`;
+- `report_forward_after.json` — l'originale porta `superseded_by = <id correzione>`, la
+  correzione **non** porta il campo; default invariato (solo correzione, ~0.762; originale
+  ~0.596 nella vista con history); collegamento all'indietro invariato; negativo separato.
+
+`run_case.sh` è aggiornato: calcola un blocco `forward_link` e stampa un verdetto
+(`forward_link_ok`, `default_hides_original`, `backward_link_ok`, `negative_separate`).
+Bundle runnable consegnato come release `bundle-qdrant-2026-11-18` su
+`alforiva1970/siliceo-agora` (asset `casa-bi-qdrant-bundle-2026-11-18.tar.gz`,
+SHA-256 `6ea7de5c1e44130f6be277caa441cac5bf342ecbbcc97184e879d67dfef9f08f`).

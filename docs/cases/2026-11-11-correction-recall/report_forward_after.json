@@ -1,0 +1,38 @@
+{
+    "count": 2,
+    "memories": [
+        {
+            "content": "La porta del laboratorio era aperta.",
+            "embedding": null,
+            "emotionalTexture": 1.0,
+            "id": "16ef6a96-beb7-4851-9327-f8ed64a124b9",
+            "identity": "case-test",
+            "metadata": null,
+            "source": "case-test",
+            "supersedes_history": [
+                {
+                    "content": "La porta del laboratorio era chiusa.",
+                    "id": "ba802be4-e90c-4bad-acf3-37068de3ac87"
+                }
+            ],
+            "temporalLayer": "recent",
+            "tier": "working",
+            "timestamp": "2026-11-13T10:36:03.190134396Z"
+        },
+        {
+            "content": "La porta del laboratorio era chiusa.",
+            "embedding": null,
+            "emotionalTexture": 1.0,
+            "id": "ba802be4-e90c-4bad-acf3-37068de3ac87",
+            "identity": "case-test",
+            "metadata": null,
+            "source": "case-test",
+            "superseded_by": "16ef6a96-beb7-4851-9327-f8ed64a124b9",
+            "supersedes_history": [],
+            "temporalLayer": "recent",
+            "tier": "working",
+            "timestamp": "2026-11-13T10:36:03.131518445Z"
+        }
+    ],
+    "query": "porta del laboratorio"
+}
